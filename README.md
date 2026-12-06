@@ -35,6 +35,27 @@ Three tokens exist so a page never has to restate a shorthand:
 - `--mono` names the identity face once, in `styles/fonts.css`. Every stylesheet here reads it and Starlight's `--sl-font-mono` is set from it, so a face swap is a one-token edit.
 - `--cl-bone` and `--cl-dim` are the neutral ramp. Both take their hue from `--cl-ink`, so the text reads as the same material as the field rather than a grey imported into it; the portal's `--bone`/`--dim`, the social card's `--card-bone`/`--card-dim`, and every step of Starlight's `--sl-color-white`/`--sl-color-gray-*` ramp are derived from them. Retinting `--cl-ink` moves all three surfaces at once.
 
+## Components
+
+Generic UI that two or more surfaces would otherwise hand-roll comes from `components.css` and takes its colours from a flavor sheet:
+
+```js
+import "@cheeselord/design/styles/components.css";
+import "@cheeselord/design/styles/flavors/easy-cheese.css";
+```
+
+The classes are `.cl-btn` (with `--fill`, `--sm`, and a disabled state), `.cl-nav`, `.cl-eyebrow`, `.cl-term` with `.cl-term-dots`, `.cl-code`, `.cl-chip`, `.cl-steps`, and `.cl-table-wrap` with `.cl-table`. The sheet also sets the `:focus-visible` ring and `::selection` to the flavor's accent.
+
+`components.css` imports `semantic.css`, which derives unprefixed tokens (`--field`, `--panel`, `--text`, `--accent`, spacing, radius) from the `--cl-*` primitives with `light-dark()`. Text has three tiers:
+
+- `--text` for primary copy, headings, and values;
+- `--text-soft` for reading copy that sits below primary text, such as step descriptions and terminal output;
+- `--text-dim` for labels, captions, and metadata.
+
+The semantic sheet sets no `color-scheme`. The page or theme owns it: a portal page is dark, a Starlight page follows the theme toggle. Every uppercase label tracks its capitals with the one `--tracking-caps` token from `fonts.css`.
+
+A class enters this sheet only when two or more surfaces duplicate it. A piece that one app alone uses stays in that app.
+
 ## Social cards
 
 `generateSocialCard({ flavor, title, description, dimensions })` returns the card HTML plus an `assets` list of every file it needs, mirroring `generatePortal`. The HTML links the flavor primitives first, then `styles/social-card.css`, whose four compositions map one per flavor: `fresh-wheel` (easy-cheese, the wheel stage right), `signal-through-the-melt` (hallouminate, sear lines, no wonk), `since-sliced-bread` (sliced-bread, slice hairlines on a wide rhythm), and `norse-cheese-lord` (cheeselord, centered on the constellation field). Type is sized in container units, so any requested dimensions keep the proportions. Place the HTML next to the copied assets (the `dist/styles/` layout), screenshot at `width`×`height`, and hand the resulting URL to `generatePortal({ ogImage })` for the matching `og:image` tag.
@@ -47,9 +68,13 @@ Three tokens exist so a page never has to restate a shorthand:
 - visible `:focus-visible` in each theme and the portal shell, and reduced-motion behavior in every sheet that renders a page;
 - no colored literal (chroma above 0.025) outside `styles/flavors/`, so a value cannot stop tracking its flavor — write it as `oklch(from var(--cl-…) …)` instead;
 - `core.version` equal to the package version;
-- for every flavor, in both modes, the text and accent token pairs holding `core.minimumContrast` (4.5:1) — including linked code chips, which paint `--sl-color-accent-high` on `--sl-color-accent-low` rather than on the field.
+- for every flavor, in both modes, the text and accent token pairs holding `core.minimumContrast` (4.5:1) — including linked code chips, which paint `--sl-color-accent-high` on `--sl-color-accent-low` rather than on the field;
+- for every flavor, in both modes (`cheeselord` dark only), the semantic layer holding 4.5:1 for `--text`, `--text-soft`, `--text-dim`, and `--accent` on `--field`, `--panel`, and `--field-sunk`, for `--on-accent` on both accent fills, and for `--accent-high` and `--text` on `--accent-low`, with the `--edge` control border holding the 3:1 non-text floor on the same three surfaces;
+- `components.css` held to the same focus, reduced-motion, and no-colored-literal rules as the themes.
 
 Set `CONTRAST_VERBOSE=1` to print the computed ratios.
+
+`npm test` adds the component contracts: `semantic.css` derives every colour token from a `--cl-*` primitive, `components.css` reads only semantic tokens, names the mono face through `--mono`, and asks for no weight but the shipped 400, and every uppercase label reads `--tracking-caps`.
 
 ## Releases
 

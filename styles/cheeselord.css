@@ -47,7 +47,7 @@ header .wrap { display: flex; align-items: baseline; justify-content: space-betw
 
 main .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; padding-block: 5.5rem 3rem; }
 
-.eyebrow { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); }
+.eyebrow { font-size: 0.78rem; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--dim); }
 .eyebrow::before { content: "● "; color: var(--gold); }
 h1 {
   margin-block: 1.2rem 1.4rem;
@@ -63,7 +63,7 @@ h1 em { font-style: normal; color: var(--gold); }
 .lede { font-size: 0.95rem; line-height: 1.7; color: var(--dim); max-width: 34rem; text-wrap: pretty; }
 
 .cellar { margin-block-start: 3.2rem; border: 1px solid var(--hairline); }
-.cellar-head { padding: 0.55rem 1rem; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); border-block-end: 1px solid var(--hairline); }
+.cellar-head { padding: 0.55rem 1rem; font-size: 0.72rem; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--dim); border-block-end: 1px solid var(--hairline); }
 .cellar a { display: grid; grid-template-columns: 11rem 1fr auto; gap: 1rem; align-items: baseline; padding: 0.85rem 1rem; color: var(--bone); text-decoration: none; font-size: 0.88rem; border-block-end: 1px solid var(--hairline); }
 .cellar a:last-child { border-block-end: 0; }
 .cellar a span { color: var(--dim); font-size: 0.82rem; }

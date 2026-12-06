@@ -196,6 +196,106 @@ test("every stylesheet names the mono face through --mono", async () => {
   }
 });
 
+const SEMANTIC_COLORS = ["--field", "--field-sunk", "--panel", "--text", "--text-soft", "--text-dim", "--text-disabled", "--hairline", "--edge", "--accent", "--accent-hover", "--accent-wash", "--accent-low", "--accent-high", "--on-accent"];
+
+function lightDarkHalves(value) {
+  const inner = value.match(/^light-dark\((.+)\)$/)?.[1];
+  if (!inner) return [];
+  let depth = 0;
+  for (const [index, character] of [...inner].entries()) {
+    if (character === "(") depth += 1;
+    if (character === ")") depth -= 1;
+    if (character === "," && depth === 0) return [inner.slice(0, index).trim(), inner.slice(index + 1).trim()];
+  }
+  return [];
+}
+
+test("the semantic sheet derives every colour token from a --cl-* primitive, in both modes", async () => {
+  const semantic = await styles("semantic.css");
+  assert.match(semantic, /^(\/\*[\s\S]*?\*\/\n)?@import "\.\/fonts\.css";/, "the semantic sheet must start by importing the fonts");
+  assert.doesNotMatch(semantic, /color-scheme:/, "the page or theme owns color-scheme, not the semantic sheet");
+  assert.doesNotMatch(semantic, /#[0-9a-fA-F]{3,8}\b/);
+  for (const token of SEMANTIC_COLORS) {
+    const value = semantic.match(new RegExp(`^  ${token}: ([^;]+);`, "m"))?.[1];
+    assert.ok(value, `semantic.css must define ${token}`);
+    const halves = lightDarkHalves(value);
+    assert.equal(halves.length, 2, `${token} must be a light-dark() pair`);
+    for (const half of halves) assert.match(half, /var\(--cl-[\w-]+\)/, `${token}: ${half} must derive from a --cl-* primitive`);
+  }
+});
+
+test("the component sheet reads semantic tokens only", async () => {
+  const components = await styles("components.css");
+  const semantic = await styles("semantic.css");
+  assert.match(components, /@import "\.\/semantic\.css";/);
+  assert.doesNotMatch(components, /--cl-/, "components must not read flavor primitives");
+  assert.doesNotMatch(components, /--sl-/, "components must not read Starlight tokens");
+  assert.doesNotMatch(components, /#[0-9a-fA-F]{3,8}\b/, "components must not carry a hex colour");
+  assert.doesNotMatch(components, /oklch\(|rgba?\(|hsla?\(/, "components must not carry a literal colour");
+  const read = new Set([...components.matchAll(/var\((--[\w-]+)\)/g)].map((match) => match[1]));
+  assert.ok(read.size > 0);
+  for (const token of read) {
+    if (token === "--mono" || token === "--tracking-caps") continue;
+    assert.match(semantic, new RegExp(`^  ${token}: `, "m"), `components.css reads ${token}, which semantic.css does not declare`);
+  }
+});
+
+test("the component sheet names the mono face through --mono and asks for weight 400 only", async () => {
+  const components = await styles("components.css");
+  assert.doesNotMatch(components, /IBM Plex Mono|monospace/, "components must read --mono instead of restating the family");
+  assert.match(components, /var\(--mono\)/);
+  const weights = [...components.matchAll(/font(?:-weight)?:\s*(\d{3})\b/g)].map((match) => match[1]);
+  assert.ok(weights.length > 0);
+  assert.deepEqual([...new Set(weights)], ["400"], "the package ships IBM Plex Mono 400 only");
+  assert.doesNotMatch(components, /font(?:-weight)?:\s*(?:bold|bolder|lighter)\b/, "a keyword weight would ask for a face the package does not ship");
+});
+
+test("the component sheet keeps its text tiers, its table inheritance, and its admitted classes", async () => {
+  const components = await styles("components.css");
+  const ruleBody = (selector) => components.match(new RegExp(`^${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{([^}]*)\\}`, "m"))?.[1];
+
+  for (const selector of [".cl-term pre", ".cl-steps p"]) {
+    const body = ruleBody(selector);
+    assert.ok(body, `components.css must style ${selector}`);
+    assert.match(body, /color: var\(--text-soft\);/, `${selector} is reading copy, so it takes --text-soft`);
+  }
+  for (const selector of [".cl-eyebrow", ".cl-term figcaption", ".cl-table th"]) {
+    const body = ruleBody(selector);
+    assert.ok(body, `components.css must style ${selector}`);
+    assert.match(body, /color: var\(--text-dim\);/, `${selector} is a label, so it takes --text-dim`);
+  }
+
+  // Body cells inherit the page's face: a docs page reads in its own type, a portal page in mono.
+  for (const selector of [".cl-table", ".cl-table th, .cl-table td"]) {
+    const body = ruleBody(selector);
+    assert.ok(body, `components.css must style ${selector}`);
+    assert.doesNotMatch(body, /font-family:|(?<![\w-])font:/, `${selector} must not set a font family`);
+  }
+
+  const admitted = ["cl-btn", "cl-btn--fill", "cl-btn--sm", "cl-chip", "cl-code", "cl-eyebrow", "cl-nav", "cl-steps", "cl-table", "cl-table-wrap", "cl-term", "cl-term-dots"];
+  const used = [...new Set([...components.matchAll(/\.(cl-[\w-]+)/g)].map((match) => match[1]))].sort();
+  assert.deepEqual(used, admitted, "a class enters components.css only when two or more surfaces duplicate it");
+});
+
+test("every uppercase label reads the one caps-tracking token", async () => {
+  assert.match(await styles("fonts.css"), /--tracking-caps: 0\.12em;/);
+  // The social card keeps its own composition tracking.
+  let checked = 0;
+  for (const name of ["cheeselord.css", "easy-cheese.css", "hallouminate.css", "sliced-bread.css", "header.css", "components.css"]) {
+    for (const [rule, body] of (await styles(name)).matchAll(/[^{}]*\{([^{}]*)\}/g)) {
+      if (!/text-transform:\s*uppercase/.test(body)) continue;
+      checked += 1;
+      assert.match(body, /letter-spacing: var\(--tracking-caps\);/, `${name}: ${rule.trim()} must track its capitals with --tracking-caps`);
+    }
+  }
+  assert.equal(checked, 5, "the sweep must keep finding the five uppercase labels");
+  assert.match(await styles("components.css"), /\.cl-steps li::before \{[^}]*letter-spacing: var\(--tracking-caps\);/, "step numerals share the caps tracking");
+});
+
+test("the semantic and component sheets ship in dist/styles", async () => {
+  for (const name of ["semantic.css", "components.css"]) await access(new URL(name, distStylesDir));
+});
+
 test("generates a social card at its requested dimensions", () => {
   const card = generateSocialCard({ flavor: "hallouminate", title: "Ground it.", description: "Search knowledge.", dimensions: { width: 1280, height: 640 } });
   assert.equal(card.width, 1280);
