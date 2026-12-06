@@ -66,6 +66,7 @@ const REQUIRED_FACES = [
 // directory or a lost sheet fails here rather than passing zero assertions.
 const SHIPPED_STYLESHEETS = [
   "cheeselord.css",
+  "components.css",
   "easy-cheese.css",
   "flavors/cheeselord.css",
   "flavors/easy-cheese.css",
@@ -74,6 +75,7 @@ const SHIPPED_STYLESHEETS = [
   "fonts.css",
   "hallouminate.css",
   "header.css",
+  "semantic.css",
   "sliced-bread.css",
   "social-card.css",
 ];
@@ -88,11 +90,11 @@ test("shared styles self-host fonts and preserve focus and reduced-motion behavi
   }
   // Sheets that render a page must respect reduced motion; flavors/*.css declare
   // tokens and no rules, so they have no animation to suppress.
-  for (const filename of ["cheeselord.css", "easy-cheese.css", "hallouminate.css", "sliced-bread.css", "header.css", "social-card.css"]) {
+  for (const filename of ["cheeselord.css", "easy-cheese.css", "hallouminate.css", "sliced-bread.css", "header.css", "social-card.css", "components.css"]) {
     const resolved = await resolveImports(new URL(filename, stylesDir));
     assert.match(resolved, /prefers-reduced-motion/, `${filename} must respect reduced motion`);
   }
-  for (const filename of ["cheeselord.css", "easy-cheese.css", "hallouminate.css", "sliced-bread.css"]) {
+  for (const filename of ["cheeselord.css", "easy-cheese.css", "hallouminate.css", "sliced-bread.css", "components.css"]) {
     const resolved = await resolveImports(new URL(filename, stylesDir));
     assert.match(resolved, /:focus-visible/, `${filename} must define visible keyboard focus`);
   }
@@ -103,6 +105,7 @@ test("shared styles self-host fonts and preserve focus and reduced-motion behavi
 const EXPECTED_FACE_REFERENCES = [
   "cheeselord.css → Fraunces",
   "cheeselord.css → IBM Plex Mono",
+  "components.css → IBM Plex Mono",
   "easy-cheese.css → Fraunces",
   "easy-cheese.css → IBM Plex Mono",
   "hallouminate.css → Fraunces",
@@ -115,7 +118,7 @@ const EXPECTED_FACE_REFERENCES = [
 
 test("every theme self-hosts the required font faces it references, resolved on disk", async () => {
   const checked = [];
-  for (const filename of ["cheeselord.css", "easy-cheese.css", "hallouminate.css", "sliced-bread.css", "social-card.css"]) {
+  for (const filename of ["cheeselord.css", "easy-cheese.css", "hallouminate.css", "sliced-bread.css", "social-card.css", "components.css"]) {
     const resolved = await resolveImports(new URL(filename, stylesDir));
     const withoutFontFace = resolved.replace(/@font-face\s*\{[^}]*\}/g, "");
     const referenced = referencedFamilies(withoutFontFace);

@@ -1,0 +1,52 @@
+/* Components that two or more cheeselord surfaces duplicate, and nothing else.
+   CSS only: the same classes serve Astro, React, and server-rendered HTML.
+   Components read the semantic tokens only; pair this sheet with a flavor sheet. */
+@import "./semantic.css";
+
+:focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+/* Button */
+.cl-btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0.7rem 1.15rem; border: var(--border-hairline) solid var(--edge); border-radius: var(--radius-md); background: none; color: var(--text); font: 400 0.8rem/1.2 var(--mono); letter-spacing: 0.04em; text-decoration: none; cursor: pointer; transition: background var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease; }
+.cl-btn:hover { border-color: var(--accent); background: var(--accent-wash); }
+.cl-btn--fill { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.cl-btn--fill:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+.cl-btn--sm { padding: 0.45rem 0.8rem; }
+.cl-btn:disabled, .cl-btn[aria-disabled="true"] { border-color: var(--hairline); background: var(--field-sunk); color: var(--text-disabled); cursor: not-allowed; }
+
+/* Nav */
+.cl-nav { display: flex; gap: 1.4rem; font: 400 0.8rem/1.4 var(--mono); }
+.cl-nav a { color: var(--text-dim); text-decoration: none; }
+.cl-nav a:hover { color: var(--accent); }
+
+/* Eyebrow */
+.cl-eyebrow { margin: 0; color: var(--text-dim); font: 400 0.78rem/1.4 var(--mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.cl-eyebrow::before { content: "\25CF\00A0"; color: var(--accent); }
+
+/* Terminal */
+.cl-term { inline-size: min(26rem, 100%); margin: 0; border: var(--border-hairline) solid var(--hairline); border-radius: var(--radius-md); background: var(--field-sunk); box-shadow: var(--shadow-float); overflow: hidden; }
+.cl-term figcaption { padding: 0.55rem 0.9rem; border-block-end: var(--border-hairline) solid var(--hairline); color: var(--text-dim); font: 400 0.72rem/1.4 var(--mono); letter-spacing: 0.06em; }
+.cl-term-dots { margin-inline-end: var(--space-2); letter-spacing: 0.18em; color: var(--accent); opacity: 0.65; }
+.cl-term pre { margin: 0; padding: 1.1rem 1.2rem 1.3rem; overflow-x: auto; color: var(--text-soft); font: 400 0.76rem/1.75 var(--mono); }
+.cl-term pre b { color: var(--accent); font-weight: 400; }
+.cl-term pre i { color: var(--text); font-style: normal; }
+
+/* Code, Chip */
+.cl-code { margin: 0; padding: var(--space-4); overflow-x: auto; border: var(--border-hairline) solid var(--hairline); border-radius: var(--radius-md); background: var(--field-sunk); color: var(--text); font: 400 13px/1.55 var(--mono); }
+.cl-chip { padding: 0.1em 0.4em; border-radius: var(--radius-sm); background: var(--field-sunk); color: var(--text); font: 400 0.9em/1.4 var(--mono); }
+a > .cl-chip { background: var(--accent-low); color: var(--accent-high); }
+
+/* Steps */
+.cl-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-5) var(--space-6); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.cl-steps li { counter-increment: step; }
+.cl-steps li::before { content: counter(step, decimal-leading-zero); display: block; margin-block-end: var(--space-2); color: var(--accent); font: 400 0.72rem/1.4 var(--mono); letter-spacing: var(--tracking-caps); }
+.cl-steps strong { font: 400 0.9rem/1.4 var(--mono); color: var(--text); }
+.cl-steps p { margin: var(--space-1) 0 0; color: var(--text-soft); font: 400 0.8rem/1.6 var(--mono); }
+
+/* Table */
+.cl-table-wrap { max-inline-size: 100%; overflow-x: auto; border: var(--border-hairline) solid var(--hairline); border-radius: var(--radius-md); }
+.cl-table { inline-size: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; color: var(--text); }
+.cl-table th, .cl-table td { padding: 10px var(--space-3); border-block-end: var(--border-hairline) solid var(--hairline); text-align: start; vertical-align: top; }
+.cl-table th { background: var(--field-sunk); color: var(--text-dim); font: 400 0.72rem/1.4 var(--mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.cl-table tbody tr:last-child td { border-block-end: 0; }
+.cl-table tbody tr:hover { background: var(--panel); }
