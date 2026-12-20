@@ -20,6 +20,9 @@ doop tokens pull --format css -o tokens.css
 doop call get_guidelines canvas_id=TSbicD5Eao name=cheese-lord agent_name=Claude > guide-cheese-lord.txt
 ```
 
+Then replace the three parts of this file: put `tokens.md` under "Tokens", put `tokens.css` in the
+fenced block under "Tokens as CSS", and put `guide-cheese-lord.txt` under "Style guides" with each
+heading moved down two levels (`#` becomes `###`). Keep this header.
 The published package takes its styles from `styles/`, not from this file.
 
 ## Tokens
