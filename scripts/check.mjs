@@ -38,7 +38,7 @@ async function readResolved(filename, seen = new Set()) {
 // Every sheet that renders a page must respect reduced motion; the interactive
 // ones must also show keyboard focus. Social cards are static images with no
 // focus to show, and styles/flavors/*.css declare tokens and no rules at all.
-for (const filename of ["styles/easy-cheese.css", "styles/hallouminate.css", "styles/sliced-bread.css", "styles/cheeselord.css", "styles/social-card.css"]) {
+for (const filename of ["styles/easy-cheese.css", "styles/hallouminate.css", "styles/sliced-bread.css", "styles/cheeselord.css", "styles/social-card.css", "styles/components.css"]) {
   const stylesheet = await readResolved(filename);
   if (!stylesheet.includes("prefers-reduced-motion")) throw new Error(`${filename} must respect reduced motion`);
   if (filename === "styles/social-card.css") continue;
@@ -50,7 +50,7 @@ for (const filename of ["styles/easy-cheese.css", "styles/hallouminate.css", "st
 // hairline fallbacks, chroma <= 0.025) may be literal; anything with real color
 // must be written relative to a primitive so coherence holds by construction.
 const NEUTRAL_CHROMA = 0.025;
-for (const filename of ["styles/cheeselord.css", "styles/easy-cheese.css", "styles/hallouminate.css", "styles/sliced-bread.css", "styles/social-card.css", "styles/header.css"]) {
+for (const filename of ["styles/cheeselord.css", "styles/easy-cheese.css", "styles/hallouminate.css", "styles/sliced-bread.css", "styles/social-card.css", "styles/header.css", "styles/semantic.css", "styles/components.css"]) {
   const stylesheet = await readFile(filename, "utf8");
   for (const [literal, channels] of stylesheet.matchAll(/oklch\(([^()]*)\)/g)) {
     if (channels.startsWith("from ")) continue;
@@ -207,6 +207,32 @@ for (const flavor of ["easy-cheese", "hallouminate", "sliced-bread"]) {
   // surface of its own and does not sit on the field the loop above checks.
   assertContrast(filename, tokens, "--sl-color-accent-high", "--sl-color-accent-low", "light");
   assertContrast(filename, tokens, "--sl-color-accent-high", "--sl-color-accent-low", "dark");
+}
+
+// The semantic layer behind styles/components.css, for every flavor's primitives.
+// Text and accents hold the core floor on every surface they sit on; the control
+// border is non-text, so it holds the WCAG 1.4.11 floor instead. Translucent
+// tokens (--hairline, --accent-wash, --shadow-float) are not contrast-checked.
+const NON_TEXT_CONTRAST = 3;
+for (const flavor of flavors) {
+  const label = `styles/semantic.css (${flavor})`;
+  const tokens = declarations(await readResolved("styles/semantic.css"));
+  for (const [name, value] of declarations(await readResolved(`styles/flavors/${flavor}.css`))) tokens.set(name, value);
+  // The portal flavor is dark-only by design.
+  for (const mode of flavor === "cheeselord" ? ["dark"] : ["light", "dark"]) {
+    for (const surface of ["--field", "--panel", "--field-sunk"]) {
+      for (const token of ["--text", "--text-soft", "--text-dim", "--accent"]) assertContrast(label, tokens, token, surface, mode);
+      const ratio = contrast(tokens, "--edge", surface, mode);
+      if (process.env.CONTRAST_VERBOSE) console.log(`${label} (${mode}): --edge on ${surface} = ${ratio.toFixed(2)}:1`);
+      if (ratio < NON_TEXT_CONTRAST) {
+        throw new Error(`${label} (${mode}): --edge on ${surface} is ${ratio.toFixed(2)}:1, below the ${NON_TEXT_CONTRAST}:1 non-text floor`);
+      }
+    }
+    assertContrast(label, tokens, "--on-accent", "--accent", mode);
+    assertContrast(label, tokens, "--on-accent", "--accent-hover", mode);
+    assertContrast(label, tokens, "--accent-high", "--accent-low", mode);
+    assertContrast(label, tokens, "--text", "--accent-low", mode);
+  }
 }
 
 // The portal shell and the social cards live on the dark field only.
