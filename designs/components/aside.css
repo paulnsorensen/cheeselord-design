@@ -1,0 +1,4 @@
+.aside {padding:var(--spacing-4) var(--spacing-6);background:var(--color-accent-low);color:var(--color-text);font-family:var(--font-mono);font-size:var(--text-row);line-height:var(--leading-block);border-radius:var(--radius-square)}
+.aside b {display:block;margin-bottom:var(--spacing-1);color:var(--color-accent-high);font-weight:var(--font-weight-regular);font-size:var(--text-label);letter-spacing:var(--tracking-label);text-transform:uppercase}
+.aside[data-tone="spoiled"] {background:var(--color-spoiled-low)}
+.aside[data-tone="spoiled"] b {color:var(--color-spoiled)}

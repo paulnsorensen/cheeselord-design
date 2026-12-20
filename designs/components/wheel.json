@@ -1,0 +1,16 @@
+{
+  "name": "Wheel",
+  "description": "The brand's one engineered shape: a disc of round accent dots on a 7px pitch (dot r = 0.32 x pitch) with the Swiss wheel's eight holes, sized in % so it holds at every size. One per page at most, and never on a page that shows the brand video. Holes are painted in bg, so put it on bg only. size=small (below 8rem) keeps only the three largest holes. Do not change the pitch, dot size or holes.",
+  "props": [
+    {
+      "name": "size",
+      "type": "enum",
+      "default": "hero",
+      "options": [
+        "hero",
+        "small"
+      ],
+      "description": "hero: 15rem (scale up to 24rem in a hero). small: under 8rem, three holes."
+    }
+  ]
+}

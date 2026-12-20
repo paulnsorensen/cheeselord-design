@@ -1,0 +1,20 @@
+{
+  "name": "Button",
+  "description": "Mono action. primary: one per view, on-accent on accent. secondary: text with a border-strong outline, no fill. danger: on-wax on wax, only for actions that delete data; start its label with ✗. Labels lowercase verb phrases; add → when the button goes to another page. Wrap in <a href> for navigation.",
+  "props": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "default": "primary",
+      "options": [
+        "primary",
+        "secondary",
+        "danger"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "text"
+    }
+  ]
+}

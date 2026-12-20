@@ -29,3 +29,21 @@ For any change to `styles/`:
 - Derive paired values from the flavor's own primitives (relative color syntax / `light-dark()`), so coherence holds by construction.
 - Verify both modes in a real browser before claiming done — screenshot light and dark side by side. Text and accents must hold the core 4.5:1 contrast floor in both.
 - `cheeselord` (the portal) is dark-only by design and exempt from pairing, not from the material logic.
+
+<!-- doop:start -->
+## Doop
+
+Designs for this project live on a Doop canvas (`.doop/config.json`). Work on them with the
+`doop` CLI: run `doop guide` once and follow it, then `doop pull`, edit the HTML files,
+`doop push`, and check with `doop screenshot <file>`. `doop wait` blocks until a person leaves
+feedback. `doop help` lists every command.
+<!-- doop:end -->
+
+`doop init` owns the block above. In this repository:
+
+- Run the CLI pinned: `npx -y @doop-design/cli@0.15.0 <command>`.
+- A non-interactive shell cannot use the browser sign-in. Make an agent key at doop.design (Settings → Agent keys), then run `doop login --key <key>`. Never commit the key.
+- After a canvas change to tokens or the `cheese-lord` style guide, make `DESIGN.md` again with the commands in its header.
+- Run `node scripts/doop-inspect.mjs` after a canvas change. It must report no open problems. CI (`doop-inspect.yml`) runs it with the `DOOP_API_KEY` secret, and also once a week. A deliberate problem goes in `scripts/doop-inspect-allow.json` with a reason.
+- This canvas ("cheeselord-design", https://doop.design/c/TSbicD5Eao) holds the system: tokens, themes, system components, the `cheese-lord` guide and the showcase frames. The cheeselord.dev canvas (https://doop.design/c/r-1f-GdP24) keeps only its site-native SiteHeader, Tile and SiteFooter. It copies a system component with `import_component` and updates it with `sync_component`; it does not redraw it.
+- Doop workspace libraries (`publish_library`) need the Team plan. These canvases are personal, so they share components by import instead.

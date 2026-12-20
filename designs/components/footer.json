@@ -1,0 +1,4 @@
+{
+  "name": "Footer",
+  "description": "The system footer: the last line of a page. Muted footer text on the left with at most one accent word (<b>, weight 400) and the page's one in-body 🧀; licence and repository link on the right. Rule above. cheeselord.dev itself uses SiteFooter (with the signature)."
+}

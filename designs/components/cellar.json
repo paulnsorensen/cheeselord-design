@@ -1,0 +1,11 @@
+{
+  "name": "Cellar",
+  "description": "The project listing: a box with a hairline border, an uppercase muted head ('~/cellar · N wheels'), and CellarRow rows in the rows slot (each wrapped in <a href>).",
+  "props": [
+    {
+      "name": "head",
+      "type": "text",
+      "description": "'~/cellar · N wheels'."
+    }
+  ]
+}

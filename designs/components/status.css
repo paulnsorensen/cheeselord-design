@@ -1,0 +1,10 @@
+.status {display:inline-flex;align-items:baseline;gap:.5ch;padding:.1rem .5rem;border:1px solid var(--color-border-strong);border-radius:var(--radius-square);font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:var(--tracking-status);text-transform:lowercase;color:var(--color-text-muted)}
+.status::before {content:"\25CF"}
+.status[data-state="fresh"]::before {content:"\25CB"}
+.status[data-state="aging"]::before {content:"\25D0"}
+.status[data-state="ripe"] {color:var(--color-accent-high);background:var(--color-accent-low);border-color:transparent}
+.status[data-state="ripe"]::before {content:"\2713"}
+.status[data-state="spoiled"] {color:var(--color-spoiled);background:var(--color-spoiled-low);border-color:transparent}
+.status[data-state="spoiled"]::before {content:"\2717"}
+.status[data-state="moldy"] {text-decoration:line-through}
+.status[data-state="moldy"]::before {content:"~"}

@@ -1,0 +1,4 @@
+.terminal {margin:0;padding:var(--spacing-4);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-square);font-family:var(--font-mono);font-size:var(--text-brand);line-height:var(--leading-block);color:var(--color-text);white-space:pre;overflow-x:auto}
+.terminal .prompt, .terminal .key {color:var(--color-text-muted)}
+.terminal .cmd, .terminal .ok {color:var(--color-accent)}
+.terminal .bad {color:var(--color-spoiled)}

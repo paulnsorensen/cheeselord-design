@@ -1,0 +1,2 @@
+.eyebrow {margin:0;font-family:var(--font-mono);font-size:var(--text-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-text-muted);display:flex;align-items:center;gap:var(--spacing-2)}
+.eyebrow::before {content:"●";color:var(--color-accent);letter-spacing:0}

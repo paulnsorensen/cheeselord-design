@@ -1,0 +1,4 @@
+.clf {border-top:1px solid var(--color-border);font-family:var(--font-mono);background:var(--color-bg)}
+.clf .wrap {width:min(var(--container-wrap),100% - 2 * var(--spacing-gutter));margin-inline:auto;padding-block:var(--spacing-header-pad);font-size:var(--text-footer);color:var(--color-text-muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.clf b {color:var(--color-accent);font-weight:var(--font-weight-regular)}
+.clf a {color:inherit}

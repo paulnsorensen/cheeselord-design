@@ -1,0 +1,11 @@
+.crow {display:grid;grid-template-columns:var(--spacing-row-name) 1fr auto;gap:var(--spacing-row-x);align-items:baseline;padding:var(--spacing-row-y) var(--spacing-row-x);color:var(--color-text);font-family:var(--font-mono);font-size:var(--text-row);border-bottom:1px solid var(--color-border);transition:background-color .15s}
+.crow strong {font-weight:var(--font-weight-regular);transition:color .15s}
+.crow span {color:var(--color-text-muted);font-size:var(--text-brand)}
+.crow i {font-style:normal;color:var(--color-text-muted);transition:transform .15s,color .15s}
+.crow:hover {background:var(--color-surface)}
+.crow:hover strong, .crow:hover i {color:var(--color-accent)}
+.crow:hover i {transform:translateX(3px)}
+@media (max-width:56rem) {
+.crow {grid-template-columns:1fr auto}
+.crow span {grid-row:2;grid-column:1}
+}

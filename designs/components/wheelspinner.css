@@ -1,0 +1,7 @@
+@keyframes cl-age{0%,100%{opacity:.25}12%{opacity:1}40%{opacity:.25}}
+.ws {display:inline-flex;align-items:center;gap:var(--spacing-2);font-family:var(--font-mono);font-size:var(--text-brand);color:var(--color-text-muted)}
+.ws svg {inline-size:var(--spacing-6);block-size:var(--spacing-6)}
+.ws circle {fill:var(--color-accent);opacity:.25;animation:cl-age 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce) {
+.ws circle {animation:none;opacity:1}
+}

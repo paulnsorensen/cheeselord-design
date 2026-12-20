@@ -1,0 +1,10 @@
+{
+  "name": "WheelSpinner",
+  "description": "Eight dots that light in turn, for a wait of unknown length. Write 'aging…' next to it. role=status. With reduced motion the dots stop at full strength.",
+  "props": [
+    {
+      "name": "label",
+      "type": "text"
+    }
+  ]
+}
