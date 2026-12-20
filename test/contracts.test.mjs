@@ -292,6 +292,12 @@ test("every uppercase label reads the one caps-tracking token", async () => {
   assert.match(await styles("components.css"), /\.cl-steps li::before \{[^}]*letter-spacing: var\(--tracking-caps\);/, "step numerals share the caps tracking");
 });
 
+test("the component sheet sizes type relative to the reader and colours a linked chip's underline", async () => {
+  const components = await styles("components.css");
+  assert.doesNotMatch(components, /font(?:-size)?:[^;]*\b\d+px/, "type sized in px ignores the reader's font-size setting; use rem or em");
+  assert.match(components, /^a:has\(> \.cl-chip\) \{[^}]*text-decoration-color: var\(--accent-high\);/m, "a linked chip's underline takes the chip's accent, not the page's link colour");
+});
+
 test("the semantic and component sheets ship in dist/styles", async () => {
   for (const name of ["semantic.css", "components.css"]) await access(new URL(name, distStylesDir));
 });

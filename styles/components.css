@@ -32,9 +32,11 @@
 .cl-term pre i { color: var(--text); font-style: normal; }
 
 /* Code, Chip */
-.cl-code { margin: 0; padding: var(--space-4); overflow-x: auto; border: var(--border-hairline) solid var(--hairline); border-radius: var(--radius-md); background: var(--field-sunk); color: var(--text); font: 400 13px/1.55 var(--mono); }
+.cl-code { margin: 0; padding: var(--space-4); overflow-x: auto; border: var(--border-hairline) solid var(--hairline); border-radius: var(--radius-md); background: var(--field-sunk); color: var(--text); font: 400 0.8125rem/1.55 var(--mono); }
 .cl-chip { padding: 0.1em 0.4em; border-radius: var(--radius-sm); background: var(--field-sunk); color: var(--text); font: 400 0.9em/1.4 var(--mono); }
 a > .cl-chip { background: var(--accent-low); color: var(--accent-high); }
+/* the link's underline is drawn by the anchor, so it would keep the page's link colour */
+a:has(> .cl-chip) { text-decoration-color: var(--accent-high); }
 
 /* Steps */
 .cl-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-5) var(--space-6); margin: 0; padding: 0; list-style: none; counter-reset: step; }
@@ -45,7 +47,7 @@ a > .cl-chip { background: var(--accent-low); color: var(--accent-high); }
 
 /* Table */
 .cl-table-wrap { max-inline-size: 100%; overflow-x: auto; border: var(--border-hairline) solid var(--hairline); border-radius: var(--radius-md); }
-.cl-table { inline-size: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; color: var(--text); }
+.cl-table { inline-size: 100%; border-collapse: collapse; font-size: 0.8125rem; line-height: 1.5; color: var(--text); }
 .cl-table th, .cl-table td { padding: 10px var(--space-3); border-block-end: var(--border-hairline) solid var(--hairline); text-align: start; vertical-align: top; }
 .cl-table th { background: var(--field-sunk); color: var(--text-dim); font: 400 0.72rem/1.4 var(--mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
 .cl-table tbody tr:last-child td { border-block-end: 0; }
