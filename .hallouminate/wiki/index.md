@@ -40,3 +40,6 @@ material here.
   - [[gotchas/starlight-favicon-rel-must-match-default]] — the shared favicon `rel` must
     equal the Starlight default (`shortcut icon`), or the Starlight default favicon wins the
     browser tab.
+  - [[gotchas/validate-flavor-color-grammar]] — `validateFlavor` accepts only hex and plain
+    `oklch(l c h)`, rejects alpha and `deg`, and checks no contrast; it is a different grammar
+    from the stylesheet contrast checker.
