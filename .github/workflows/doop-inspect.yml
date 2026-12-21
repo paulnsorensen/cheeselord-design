@@ -23,8 +23,7 @@ jobs:
   inspect:
     name: canvas frames have no layout problems
     runs-on: ubuntu-latest
-    env:
-      DOOP_API_KEY: ${{ secrets.DOOP_API_KEY }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,9 +31,13 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
-      - name: Skip without the Doop key
-        if: env.DOOP_API_KEY == ''
-        run: echo "::notice::DOOP_API_KEY is not available to this run; skipping doop inspect."
+      # Only this step sees the key.
       - name: Inspect every frame on the canvas
-        if: env.DOOP_API_KEY != ''
-        run: node scripts/doop-inspect.mjs
+        env:
+          DOOP_API_KEY: ${{ secrets.DOOP_API_KEY }}
+        run: |
+          if [ -z "$DOOP_API_KEY" ]; then
+            echo "::notice::DOOP_API_KEY is not available to this run; skipping doop inspect."
+            exit 0
+          fi
+          node scripts/doop-inspect.mjs

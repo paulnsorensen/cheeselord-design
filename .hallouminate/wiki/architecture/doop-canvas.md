@@ -59,15 +59,20 @@ then make the file again.
 `.github/workflows/doop-inspect.yml` runs `node scripts/doop-inspect.mjs` on pull requests, on
 pushes to main, every Monday, and on demand. The script lists the canvas frames with
 `doop frames`, runs `doop inspect <frame id> --json` on each, and fails on any problem that
-`scripts/doop-inspect-allow.json` does not list. It inspects by frame id, so CI needs no pull.
+`scripts/doop-inspect-allow.json` does not list. It inspects by frame id, so CI needs no pull. It
+does need the committed `.doop/config.json`, so it runs from the repository root.
+
+The script also fails when the CLI reports an error (it prints the CLI's `error` and `hint`), when
+the canvas has no frames, and when a reply has no `problems` list. Those cases would otherwise pass
+without inspecting anything.
 
 The script exists because `doop inspect --fail-on-problems` cannot skip a deliberate problem. This
 canvas has none: on 2026-12-20 all 18 frames (16 component main frames and 2 showcase frames)
 reported 0 problems, so the allowlist is `[]`. A new allowlist entry needs a `reason`.
 
-The job reads the `DOOP_API_KEY` Actions secret. Runs without it (pull requests from forks) skip
-with a notice instead of failing. The canvas changes outside Git, so the weekly run catches drift
-that no pull request triggers.
+The job reads the `DOOP_API_KEY` Actions secret in the inspect step only, and stops after 10
+minutes. Runs without the secret (pull requests from forks) skip with a notice instead of failing.
+The canvas changes outside Git, so the weekly run catches drift that no pull request triggers.
 
 ## Verification on 2026-12-20
 

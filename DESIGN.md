@@ -123,7 +123,7 @@ The published package takes its styles from `styles/`, not from this file.
 | Token | Value | easy-cheese-dark | easy-cheese-light | hallouminate-dark | sliced-bread-dark | hallouminate-light | sliced-bread-light | Use |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `--font-mono` | `'IBM Plex Mono', ui-monospace, monospace` | | | | | | | The identity face: header, labels, tile names, small-tile lines, footer, body. Weight 400 only: emphasise with the accent colour, never bold. |
-| `--font-display` | `Fraunces, Georgia, serif` | | | | | | | The h1 and the large-tile headlines only. Weight 560, font-variation-settings 'SOFT' 0, 'WONK' 1. |
+| `--font-display` | `Fraunces, Georgia, serif` | | | | | | | The h1 only, one time on each page. Weight 560, font-variation-settings 'SOFT' 0, 'WONK' 1. |
 
 ### Font weight
 
@@ -189,7 +189,7 @@ The published package takes its styles from `styles/`, not from this file.
 
 Cheese Lord is the shared visual contract for cheeselord.dev and its projects: easy-cheese, hallouminate and sliced-bread. It looks like a developer tool: dark fields, mono type, one accent. The cheese is in the words, the names, the wheel and the brand art. It is not in textures or surface materials. The rule: when you open a cheeselord site, you know it.
 
-Source: claude.ai design system "Cheese Lord", synced from paulnsorensen/cheeselord-design at 9e8c80f (v0.5.0). Package on the site: `@cheeselord/design`, vendored in `styles/vendor/`.
+Source: claude.ai design system "Cheese Lord", synced from paulnsorensen/cheeselord-design at 9e8c80f (v0.5.0). The package is `@cheeselord/design`. cheeselord.dev vendors it in the site's `styles/vendor/`.
 
 #### Flavors are themes
 
@@ -248,7 +248,7 @@ Every text pair has 4.5:1 contrast or more, in every theme. Control outlines and
 - Page width: `--container-wrap`, with `--spacing-gutter` or more on each side.
 - Corners: `--radius-square` everywhere. Use hairlines, not rounded cards. Do not use shadows.
 - `--radius-wheel` (50%) is for the wheel only.
-- Breakpoint: one column at `--breakpoint-narrow` (56rem) or less.
+- Breakpoints: one column at `--breakpoint-stage` (56rem) or less. `--breakpoint-narrow` (30rem) is the small-phone step.
 
 #### The wheel and the brand art
 
@@ -338,8 +338,8 @@ Rules:
 #### Emoji
 
 - 🧀 is the tab title and favicon on every site.
-- The page body has **three emoji at most**, from this set only. Each has one meaning:
-  - 🧀 the brand, a sign-off (footer, last line of CLI output)
+- The page body has **three emoji at most**, from this set only, and 🧀 **one time at most**. Each has one meaning:
+  - 🧀 the brand, a sign-off (the footer; the last line of CLI output only when the page has no other 🧀)
   - 🫕 melting, in progress (a long run in CLI output)
   - 🥛 raw input (the first step in a pipeline diagram)
   - 🔪 slicing (sliced-bread only)
@@ -362,7 +362,7 @@ Each flavor has one composition, sized in container units: `fresh-wheel` (easy-c
 | `cl-ink`, `cl-amber`, `cl-rind` | `--color-bg`, `--color-accent`, `--color-rind` |
 | `card-dim` | `--color-card-dim` |
 | `sl-color-black`, `-white`, `-gray-1` … `-gray-6`, `-accent`, `-accent-low`, `-accent-high` | `--color-sl-black`, `--color-sl-white`, `--color-sl-gray-1` … `--color-sl-gray-6`, `--color-sl-accent`, `--color-sl-accent-low`, `--color-sl-accent-high` |
-| `space-1` … `space-22` | `--spacing-1` … `--spacing-22` |
+| design system `space-1` … `space-22` (not the package's `--space-1` … `--space-9`, a different scale) | `--spacing-1` … `--spacing-22` |
 | `wrap`, `lede-max` | `--container-wrap`, `--container-lede` |
 | `gutter`, `hero-top`, `row-y`, `focus-width`, `focus-offset` | `--spacing-gutter`, `--spacing-hero-top`, `--spacing-row-y`, `--spacing-focus-width`, `--spacing-focus-offset` |
 | `hero`, `hero-min`, `eyebrow`, `label`, `lede`, `brand`, `row`, `footer` | `--text-hero`, `--text-hero-min`, `--text-eyebrow`, `--text-label`, `--text-lede`, `--text-brand`, `--text-row`, `--text-footer` |
@@ -374,4 +374,5 @@ Each flavor has one composition, sized in container units: `fresh-wheel` (easy-c
 - **Brand video files:** `cheese-lord-sacrifice.mp4` and its poster are stored as binary assets in the claude.ai design system. They could not be fetched, so they are not on this canvas. The site's own poster is uploaded instead.
 - **Calculated colours:** the source calculates some colours with relative colour syntax, `light-dark()` and `calc()`. This canvas keeps the results as fixed values. The portal's star-dot gradients are not tokens.
 - **Astro components:** `Header.astro` and `Brand.astro` are Astro. The Doop components copy their markup.
-- **Not in the package yet (v0.5.0):** the plain layer, `wax` and the `spoiled` tokens, the cheese board, the spacing scale, the states, the emoji and voice rules, and the Terminal, Status, Aside, Button and WheelProgress/WheelSpinner components. They are additions of the design system. The package's `AGENTS.md` must change before sites use them. cheeselord.dev vendors v0.4.0.
+- **Package differences (v0.6.0):** the package ships its own layer in `styles/semantic.css` and `styles/components.css`. Its spacing scale (`--space-1` … `--space-9`, 4px to 88px), radii (`--radius-sm`, `--radius-md`, `--radius-lg`), `--shadow-float` and classes (`cl-btn`, `cl-term`) differ from this canvas, which keeps square corners and no shadows. The package wheel in `styles/cheeselord.css` has three holes; this canvas's Wheel has eight. These differences are open decisions: reconcile the canvas and the package before a site uses either side.
+- **Not in the package:** the plain layer, `wax` and the `spoiled` tokens, the cheese board, the states, the emoji and voice rules, and the Status, Aside and WheelProgress/WheelSpinner components. They are additions of the design system. The package's `AGENTS.md` must change before sites use them.

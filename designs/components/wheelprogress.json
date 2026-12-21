@@ -22,7 +22,7 @@
     {
       "name": "label",
       "type": "text",
-      "description": "State and count, e.g. 'fresh · 0/8', 'aging · 3/8', 'ripe · 8/8'."
+      "description": "State and count, e.g. 'fresh · 0/8', 'aging · 3/8', 'ripe · 8/8'. It does not follow done: set label every time you set done, with the same count. Screen readers read only the label."
     }
   ]
 }

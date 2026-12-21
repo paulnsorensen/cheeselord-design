@@ -1,4 +1,4 @@
 {
   "name": "Terminal",
-  "description": "The house illustration: real command-line output in a surface block with a border rule. Show real output only. Start commands with $. Muted: $ and keys (Intent, Reason, Target). Accent: commands and ✓. Spoiled: ✗. Other text: text. One 🧀 on the last line only if the page body has no other. In the body slot use <span class=\"prompt|cmd|key|ok|bad\">."
+  "description": "The house illustration: real command-line output in a surface block with a border rule. Show real output only. Start commands with $. Muted: $ and keys (Intent, Reason, Target). Accent: commands and ✓. Spoiled: ✗. Other text: text. The default has no 🧀: the Footer holds the page's one in-body 🧀. Add one on the last line only if the page body has no other. In the body slot use <span class=\"prompt|cmd|key|ok|bad\">."
 }

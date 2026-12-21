@@ -9,3 +9,6 @@
 .crow {grid-template-columns:1fr auto}
 .crow span {grid-row:2;grid-column:1}
 }
+@media (prefers-reduced-motion:reduce) {
+.crow, .crow strong, .crow i {transition:none}
+}

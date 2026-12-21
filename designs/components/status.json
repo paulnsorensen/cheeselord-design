@@ -18,7 +18,7 @@
     {
       "name": "label",
       "type": "text",
-      "description": "The state word in lowercase. Always show it: never colour alone."
+      "description": "The state word in lowercase, the same word as state. It does not follow state: set label every time you set state. Always show it: never colour alone."
     }
   ]
 }

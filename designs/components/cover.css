@@ -1,10 +1,10 @@
 .cover {position:relative;width:960px;height:320px;overflow:hidden;background:var(--color-bg);color:var(--color-text);font-family:var(--font-mono)}
 .art {position:absolute;top:0;left:480px;width:480px;height:320px}
 .art svg {display:block}
-.gold {fill:var(--color-accent)}
+.gold {fill:var(--color-accent-aged)}
 .rind {fill:var(--color-rind)}
 .bone {fill:var(--color-text)}
-.dots circle {fill:var(--color-accent)}
+.dots circle {fill:var(--color-accent-aged)}
 .words {position:absolute;left:var(--spacing-12);bottom:40px;max-width:440px}
 .name {margin:0;font-family:var(--font-display);font-variation-settings:"SOFT" 0,"WONK" 1;font-size:var(--text-cover);line-height:var(--leading-display);font-weight:var(--font-weight-display);letter-spacing:var(--tracking-display);color:var(--color-text)}
 .name em {font-style:normal;color:var(--color-accent)}
