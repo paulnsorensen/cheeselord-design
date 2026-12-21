@@ -1,0 +1,4 @@
+.wp {display:inline-flex;align-items:center;gap:var(--spacing-2);font-family:var(--font-mono);font-size:var(--text-brand);color:var(--color-text-muted)}
+.wp svg {inline-size:var(--spacing-6);block-size:var(--spacing-6)}
+.wp circle {fill:var(--color-border-strong)}
+.wp[data-done="1"] circle:nth-child(-n+1), .wp[data-done="2"] circle:nth-child(-n+2), .wp[data-done="3"] circle:nth-child(-n+3), .wp[data-done="4"] circle:nth-child(-n+4), .wp[data-done="5"] circle:nth-child(-n+5), .wp[data-done="6"] circle:nth-child(-n+6), .wp[data-done="7"] circle:nth-child(-n+7), .wp[data-done="8"] circle {fill:var(--color-accent)}

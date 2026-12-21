@@ -1,0 +1,11 @@
+{
+  "name": "Header",
+  "description": "The system header on every site: the breadcrumb homelink 'cheeselord.dev / <project>' top-left (text, .dev in accent, / in muted), optional nav on the right written in brackets: [skills] [install] [github]. Rule below. No logo image and no 🧀 in the header. cheeselord.dev itself uses SiteHeader (no project segment).",
+  "props": [
+    {
+      "name": "project",
+      "type": "text",
+      "description": "Project segment, lowercase, as the repository name."
+    }
+  ]
+}

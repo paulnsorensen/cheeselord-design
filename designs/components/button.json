@@ -1,0 +1,20 @@
+{
+  "name": "Button",
+  "description": "Mono action. primary: one per view, on-accent on accent. secondary: text with a border-strong outline, no fill. danger: on-wax on wax, only for actions that delete data; start its label with ✗. Labels lowercase verb phrases; add → when the button goes to another page. For navigation, use an <a href class=\"btn\" data-variant=\"…\"> with the same classes, not a button inside a link: a nested control gets two focus stops.",
+  "props": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "default": "primary",
+      "options": [
+        "primary",
+        "secondary",
+        "danger"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "text"
+    }
+  ]
+}

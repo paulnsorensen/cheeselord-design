@@ -1,0 +1,43 @@
+# The design system's frames and components live on a Doop canvas
+# (.doop/config.json). This job renders every frame on that canvas with
+# `doop inspect` and fails on content past a frame's edge, clipped text, or
+# overlaps that scripts/doop-inspect-allow.json does not list. The canvas
+# changes outside Git, so the job also runs on a schedule.
+#
+# It needs the DOOP_API_KEY secret (a Doop agent key). Pull requests from forks
+# do not get secrets, so the job skips there instead of failing.
+name: doop-inspect
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "29 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    name: canvas frames have no layout problems
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      # Only this step sees the key.
+      - name: Inspect every frame on the canvas
+        env:
+          DOOP_API_KEY: ${{ secrets.DOOP_API_KEY }}
+        run: |
+          if [ -z "$DOOP_API_KEY" ]; then
+            echo "::notice::DOOP_API_KEY is not available to this run; skipping doop inspect."
+            exit 0
+          fi
+          node scripts/doop-inspect.mjs

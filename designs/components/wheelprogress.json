@@ -1,0 +1,28 @@
+{
+  "name": "WheelProgress",
+  "description": "A ring of 8 dots that ages: filled dots (accent) are done steps, empty dots are border-strong. Always write the count next to it, e.g. 'aging · 3/8': the count is the label, the dots are not enough.",
+  "props": [
+    {
+      "name": "done",
+      "type": "enum",
+      "default": "3",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "description": "Steps done out of 8."
+    },
+    {
+      "name": "label",
+      "type": "text",
+      "description": "State and count, e.g. 'fresh · 0/8', 'aging · 3/8', 'ripe · 8/8'. It does not follow done: set label every time you set done, with the same count. Screen readers read only the label."
+    }
+  ]
+}

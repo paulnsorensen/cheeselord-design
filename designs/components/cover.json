@@ -1,0 +1,11 @@
+{
+  "name": "Cover",
+  "description": "Social and repository cover card, 960x320 (export at 2x for Open Graph). Left: the project name in Fraunces at cover size with one accent <em> word, and a one-line muted tag. Right: abstract art built only from square blocks (accent slab, rind block, text band) and the dot-matrix wheel on a 20px pitch. The wheel is the only round thing. No photos, no gradients, no 🧀. Change the name and tag per project; keep the art.",
+  "props": [
+    {
+      "name": "tag",
+      "type": "text",
+      "description": "One line, the project's motto or a plain description."
+    }
+  ]
+}

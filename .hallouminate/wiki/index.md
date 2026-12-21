@@ -27,6 +27,9 @@ material here.
   - [[architecture/flavor-set-layers]] — the flavor set is not one list; each surface
     (Starlight themes, social cards, preview builds, the published schema) admits a
     deliberate subset, and the exported schema is unenforced and has drifted.
+  - [[architecture/doop-canvas]] — the design system's Doop canvas (`TSbicD5Eao`), its file
+    copy in `designs/`, why `DESIGN.md` is assembled from CLI output, and the `doop-inspect` CI
+    job.
   - [[architecture/starlight-theme-sheets-share-a-base]] — `styles/easy-cheese.css` is the
     shared Starlight skin for all three themed flavors, not an easy-cheese-only sheet;
     `hallouminate.css`/`sliced-bread.css` are thin overlays on top of it.

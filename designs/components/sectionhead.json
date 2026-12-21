@@ -1,0 +1,11 @@
+{
+  "name": "SectionHead",
+  "description": "A section head: label size, uppercase, muted, label tracking. Use above a group of content on documentation and showcase pages. Not the page heading (that is the Hero's Fraunces h1).",
+  "props": [
+    {
+      "name": "label",
+      "type": "text",
+      "description": "Lowercase words; CSS makes them uppercase."
+    }
+  ]
+}

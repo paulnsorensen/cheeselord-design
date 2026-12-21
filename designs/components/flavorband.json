@@ -1,0 +1,26 @@
+{
+  "name": "FlavorBand",
+  "description": "One row of the flavor showcase: the theme name and note, colour chips (bg, surface, text, text-muted, accent, accent-low, wax), the cheese-board strip, a Fraunces title, buttons, status badges, a cellar row and a progress ring. Wrap each instance in <div data-doop-theme=\"<theme>\"> to show that flavor; set wonk=off for hallouminate.",
+  "props": [
+    {
+      "name": "wonk",
+      "type": "enum",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ],
+      "description": "off for hallouminate (WONK 0)."
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "description": "Theme name as in set_token_themes."
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "description": "Field and accent in a few words."
+    }
+  ]
+}

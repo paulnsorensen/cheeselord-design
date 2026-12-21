@@ -1,0 +1,16 @@
+{
+  "name": "CellarRow",
+  "description": "One row of the cellar (project listing): the repository name in text, a two-to-four-word plain description in muted, an arrow. Hover: surface background, name and arrow in accent, arrow moves 3px right in 0.15s. Wrap it in <a href> to the project.",
+  "props": [
+    {
+      "name": "name",
+      "type": "text",
+      "description": "Lowercase repository name; a cheese pun is fine here."
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "description": "Two to four plain words."
+    }
+  ]
+}

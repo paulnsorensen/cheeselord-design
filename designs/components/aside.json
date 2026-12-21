@@ -1,0 +1,24 @@
+{
+  "name": "Aside",
+  "description": "Documentation callout. note and caution use the accent (text on accent-low, title in accent-high). spoiled is danger (text on spoiled-low, title in spoiled), only for data loss, security risks and actions you cannot undo; title it '✗ spoiled'. Titles lowercase; body in ASD-STE100: say what happens and what to do.",
+  "props": [
+    {
+      "name": "tone",
+      "type": "enum",
+      "default": "note",
+      "options": [
+        "note",
+        "caution",
+        "spoiled"
+      ]
+    },
+    {
+      "name": "title",
+      "type": "text"
+    },
+    {
+      "name": "body",
+      "type": "text"
+    }
+  ]
+}

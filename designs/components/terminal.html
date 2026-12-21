@@ -1,0 +1,11 @@
+<pre class="terminal" data-doop-slot="body" data-doop-part="agdr"><span class="prompt" data-doop-part="ekot">$</span> <span class="cmd" data-doop-part="ixnr">/cheese</span> "exports hang past 50k rows"
+
+<span class="key" data-doop-part="jqxt">Intent</span>  debug a runtime defect
+<span class="key" data-doop-part="dapn">Reason</span>  symptom in hand, no spec yet
+<span class="key" data-doop-part="tqsr">Target</span>  /pasteurize → /cook → /press → /age → /cure
+
+dispatching /pasteurize --auto …
+<span class="ok" data-doop-part="zhfa">✓</span> repro loop   scripts/repro_export.sh
+<span class="ok" data-doop-part="llam">✓</span> root cause   unbatched writes in export_csv()
+<span class="bad" data-doop-part="ierj">✗</span> spoiled      tests/export.test.ts (2 failing)
+→ handing off to /cook --auto</pre>

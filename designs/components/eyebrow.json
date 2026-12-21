@@ -1,0 +1,11 @@
+{
+  "name": "Eyebrow",
+  "description": "Section eyebrow: an accent ●, then an uppercase muted mono label. One above a section head.",
+  "props": [
+    {
+      "name": "label",
+      "type": "text",
+      "description": "Lowercase text; CSS sets the capitals."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Status",
+  "description": "Status badge: a cheese word with its symbol. fresh ○, aging ◐, moldy ~ (struck through): muted with a border-strong outline. ripe ✓: accent-high on accent-low. spoiled ✗: spoiled on spoiled-low. Do not use cheese words in error messages. In docs, write the plain meaning the first time: \"ripe (ready)\".",
+  "props": [
+    {
+      "name": "state",
+      "type": "enum",
+      "default": "ripe",
+      "options": [
+        "fresh",
+        "aging",
+        "ripe",
+        "spoiled",
+        "moldy"
+      ],
+      "description": "fresh ○ new, aging ◐ in progress, ripe ✓ done, spoiled ✗ failed or dangerous, moldy ~ deprecated."
+    },
+    {
+      "name": "label",
+      "type": "text",
+      "description": "The state word in lowercase, the same word as state. It does not follow state: set label every time you set state. Always show it: never colour alone."
+    }
+  ]
+}

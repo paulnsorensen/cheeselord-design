@@ -1,0 +1,5 @@
+.cellar {display:block;border:1px solid var(--color-border);border-radius:var(--radius-square);font-family:var(--font-mono);background:var(--color-bg)}
+.cellar .head {padding:var(--spacing-head-y) var(--spacing-row-x);font-size:var(--text-label);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-text-muted);border-bottom:1px solid var(--color-border)}
+.cellar .rows a {display:block;text-decoration:none;color:inherit}
+.cellar .rows a:last-child .crow {border-bottom:0}
+.cellar .rows a:focus-visible {outline:var(--spacing-focus-width) solid var(--color-focus);outline-offset:var(--spacing-focus-offset)}

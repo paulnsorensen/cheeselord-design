@@ -1,0 +1,40 @@
+<style data-doop-fonts>
+@font-face{font-family:"IBM Plex Mono";src:url("https://doop.design/a/puY9NpuGdV.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("https://doop.design/a/zJKHtFEWb6.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+</style><style>*{margin:0;box-sizing:border-box}</style>
+<head>
+</head><body style="background:var(--color-bg);color:var(--color-text);font-family:var(--font-mono)">
+<doop-use component="Header" id="b92f07"><template slot="nav"><a href="#" data-doop-part="dvlb">[skills]</a><a href="#" data-doop-part="fpkv">[install]</a><a href="#" data-doop-part="qykx">[github]</a></template></doop-use>
+<main style="width:min(var(--container-wrap),100% - 2 * var(--spacing-gutter));margin:0 auto;padding-top:var(--spacing-16)">
+<doop-use component="Hero" id="wbgfaf"><template slot="artifact"><doop-use component="ctbf3ry71x" id="896p4s"></doop-use></template><template slot="title">The cellar is <em data-doop-part="qwzf">open</em></template><template slot="eyebrow"><doop-use component="czobk12coc" id="hpbxs7" label="v0.5.0 · the cheese must flow"></doop-use></template></doop-use>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-12);margin-top:var(--spacing-16)">
+<section><doop-use component="SectionHead" id="i4opbo"></doop-use><doop-use component="Cellar" id="5yf8bl"><template slot="rows"><a href="#" data-doop-part="ymao"><doop-use component="ccnfsyh76f" id="02wk5q"></doop-use></a><a href="#" data-doop-part="rrce"><doop-use component="ccnfsyh76f" id="sd5jhl" description="grounding CLI" name="hallouminate"></doop-use></a><a href="#" data-doop-part="paoj"><doop-use component="ccnfsyh76f" id="kowqym" description="mikado method, ralphified" name="milknado"></doop-use></a><a href="#" data-doop-part="pviw"><doop-use component="ccnfsyh76f" id="zd7w38" description="skill repo" name="skillz-that-grillz"></doop-use></a><a href="#" data-doop-part="ahpa"><doop-use component="ccnfsyh76f" id="qr04mf" description="the whole rig" name="dotfiles"></doop-use></a></template></doop-use></section>
+<section><doop-use component="SectionHead" id="d3h290" label="terminal"></doop-use><doop-use component="Terminal" id="qrjmsx"><template slot="body"><span class="prompt" data-doop-part="ekot">$</span> <span class="cmd" data-doop-part="ixnr">/cheese</span> "exports hang past 50k rows"
+
+<span class="key" data-doop-part="jqxt">Intent</span>  debug a runtime defect
+<span class="key" data-doop-part="dapn">Reason</span>  symptom in hand, no spec yet
+<span class="key" data-doop-part="tqsr">Target</span>  /pasteurize → /cook → /press → /age → /cure
+
+dispatching /pasteurize --auto …
+<span class="ok" data-doop-part="zhfa">✓</span> repro loop   scripts/repro_export.sh
+<span class="ok" data-doop-part="llam">✓</span> root cause   unbatched writes in export_csv()
+<span class="bad" data-doop-part="ierj">✗</span> spoiled      tests/export.test.ts (2 failing)
+→ handing off to /cook --auto</template></doop-use></section>
+</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-12);margin-top:var(--spacing-12)">
+<section>
+<doop-use component="SectionHead" id="tfq7kt" label="status"></doop-use>
+<div style="display:flex;gap:var(--spacing-3);flex-wrap:wrap"><doop-use component="Status" id="bjyjwj" label="fresh" state="fresh"></doop-use><doop-use component="Status" id="3xjz2o" label="aging" state="aging"></doop-use><doop-use component="Status" id="tgwo0n"></doop-use><doop-use component="Status" id="r8xd6p" label="spoiled" state="spoiled"></doop-use><doop-use component="Status" id="yjnddi" label="moldy" state="moldy"></doop-use></div>
+<div style="margin-top:var(--spacing-8)"><doop-use component="SectionHead" id="dl03hy" label="button"></doop-use></div>
+<div style="display:flex;gap:var(--spacing-3);flex-wrap:wrap"><doop-use component="Button" id="yp93s0"></doop-use><doop-use component="Button" id="vuxkmt" label="browse the catalogue →" variant="secondary"></doop-use><doop-use component="Button" id="fqpfqo" label="✗ delete wheel" variant="danger"></doop-use></div>
+<div style="margin-top:var(--spacing-8)"><doop-use component="SectionHead" id="6kv41w" label="wheel progress · spinner · small wheel"></doop-use></div>
+<div style="display:flex;gap:var(--spacing-8);align-items:center;flex-wrap:wrap"><doop-use component="WheelProgress" id="6ftlb6" done="0" label="fresh · 0/8"></doop-use><doop-use component="WheelProgress" id="j3iyk4"></doop-use><doop-use component="WheelProgress" id="7khphf" done="8" label="ripe · 8/8"></doop-use><doop-use component="WheelSpinner" id="0xh0ae"></doop-use><doop-use component="Wheel" id="kpb8zo" size="small"></doop-use></div>
+</section>
+<section>
+<doop-use component="SectionHead" id="iu8cqa" label="aside"></doop-use>
+<div style="display:grid;gap:var(--spacing-4)"><doop-use component="Aside" id="kuwahc"></doop-use><doop-use component="Aside" id="7cckif" body="This command deletes the cellar. You cannot undo it. Make a backup first." title="✗ spoiled" tone="spoiled"></doop-use></div>
+</section>
+</div>
+<section style="margin-top:var(--spacing-12)"><doop-use component="SectionHead" id="978zqs" label="cover · 960 × 320"></doop-use><doop-use component="Cover" id="jnyols"><template slot="name">Cheese <em data-doop-part="dkkn">Lord</em></template></doop-use></section>
+</main>
+<div style="margin-top:var(--spacing-16)"><doop-use component="Footer" id="mox6lc"><template slot="right">MIT · <a href="#" data-doop-part="ocou">github</a></template><template slot="left">milk in, wheels <b data-doop-part="xndp">out</b> 🧀</template></doop-use></div>
+</body>
