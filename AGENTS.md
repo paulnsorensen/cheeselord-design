@@ -1,5 +1,12 @@
 # Agent guidance for @cheeselord/design
 
+## Local verification
+
+- Run only tests that exercise the changed code. For a bug fix, show the focused test failing before the fix and passing afterward.
+- Skip local checks for prose-only changes.
+- Leave the full suite and repository-wide checks (`npm test`, `npm run check`, and `npm run pack:check`) to CI. Run them locally only when the user explicitly asks.
+- Always let mandatory Git hooks run.
+
 ## Design direction: dev-tool aesthetic, cheese in the copy
 
 The visual language for every cheeselord surface follows the modern developer-tool school (reference set: getfresh.dev, zed.dev, superplane.com, agent-memory.dev, tuicr.dev, graphify.com):
